@@ -36,14 +36,13 @@ export const getCommit = async () => {
 }
 
 export const getBranch = async () => {
-    return 'branch';
-    // if (process.env.CF_PAGES_BRANCH) {
-    //     return process.env.CF_PAGES_BRANCH;
-    // }
+    if (process.env.WORKERS_CI_BRANCH) {
+        return process.env.WORKERS_CI_BRANCH;
+    }
 
-    // return (await readGit('.git/HEAD'))
-    //         ?.replace(/^ref: refs\/heads\//, '')
-    //         ?.trim();
+    return (await readGit('.git/HEAD'))
+            ?.replace(/^ref: refs\/heads\//, '')
+            ?.trim();
 }
 
 export const getRemote = async () => {
@@ -69,14 +68,13 @@ export const getRemote = async () => {
 }
 
 export const getVersion = async () => {
-    return 'version';
-    // if (!pack) {
-    //     throw 'no package root found';
-    // }
+    if (!pack) {
+        throw 'no package root found';
+    }
 
-    // const { version } = JSON.parse(
-    //     await readFile(join(pack, 'package.json'), 'utf8')
-    // );
+    const { version } = JSON.parse(
+        await readFile(join(pack, 'package.json'), 'utf8')
+    );
 
-    // return version;
+    return version;
 }
