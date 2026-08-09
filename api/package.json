@@ -35,7 +35,7 @@
         "hls-parser": "^0.10.7",
         "ipaddr.js": "2.2.0",
         "mime": "^4.0.4",
-        "nanoid": "^5.0.9",
+        "nanoid": "^5.1.16",
         "set-cookie-parser": "2.6.0",
         "undici": "^6.21.3",
         "url-pattern": "1.0.3",
